@@ -111,10 +111,14 @@
         const data = await getAll();
         if (stop) break;
         if (blocked()) { log.push('Stopped: LinkedIn showed a check or limit warning.'); break; }
-        if (!card.isConnected || card.dataset.jaSkip === '1' || /\bapplied\b/.test(norm(card.innerText))) continue;
+        if (!card.isConnected) continue;
         const { left } = await send({ type: 'quota', kind: 'apply' });
         if (left <= 0) { log.push('Daily application limit reached.'); break; }
         card.scrollIntoView({ block: 'center' });
+        // LinkedIn draws a card's text only once it is on screen, so check it after scrolling.
+        const text = await waitFor(() => norm(card.innerText), 3000);
+        if (!text) { log.push('skipped: a job card did not load'); continue; }
+        if (/\bapplied\b/.test(text) || (data.filters.enabled && rejects(card, data.filters))) continue;
         const job = jobInfo(card);
         if (data.tracker.some(t => t.url === job.url && t.status !== 'Saved')) continue;
         (card.querySelector('a[href*="/jobs/view/"]') || card).click();
