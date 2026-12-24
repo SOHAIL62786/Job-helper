@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Job Assistant</title><link rel="stylesheet" href="ui.css">
+<body style="max-width:720px;margin:20px auto;padding:0 12px">
+<h1>Job Assistant settings</h1>
+<h2>Profile</h2><div id="profile"></div>
+<label>Resume (PDF or Word, under 4 MB) <input type="file" id="resume" accept=".pdf,.doc,.docx"></label><div id="resumeName"></div>
+<h2>Saved answers</h2>
+<p>One per line: <code>words from the question = answer</code></p>
+<textarea id="answers" rows="7" placeholder="years of experience with excel = 2&#10;authorized to work in india = Yes&#10;require visa sponsorship = No&#10;willing to relocate = Yes"></textarea>
+<h2>Job filters</h2><p>Comma-separated words.</p><div id="filters"></div>
+<h2>Templates</h2><p>Use {firstName}, {company}, {myName}. Connection notes: 300 characters at most.</p><div id="templates"></div>
+<h2>Daily limits</h2><div id="settings"></div>
+<p><button id="saveBtn">Save settings</button> <span id="saved"></span></p>
+<h2>Outreach</h2>
+<p>One profile per line: <code>https://www.linkedin.com/in/name | Company</code></p>
+<textarea id="queue" rows="5"></textarea>
+<button id="connect">Send connection requests</button> <button id="message">Send messages</button> <button id="stop">Stop</button>
+<pre id="status"></pre>
+<h2>Tracker</h2><button id="csv">Export CSV</button>
+<table><thead><tr><th>Date</th><th>Job</th><th>Company</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<script src="defaults.js"></script><script src="options.js"></script>
