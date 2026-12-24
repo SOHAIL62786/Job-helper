@@ -1,4 +1,4 @@
-importScripts('defaults.js');
+importScripts('defaults.js', 'claude.js');
 const store = chrome.storage.local;
 const CAP = { apply: 'capApply', connect: 'capConnect', message: 'capMessage' };
 
@@ -79,6 +79,7 @@ chrome.alarms.onAlarm.addListener(() => end('Stopped: the page took too long. Ch
 // One message at a time, so counters and the tracker are not overwritten.
 let chain = Promise.resolve();
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg.type.startsWith('jc:')) return; // handled in claude.js
   chain = chain.then(async () => {
     switch (msg.type) {
       case 'quota': return quota(msg.kind);

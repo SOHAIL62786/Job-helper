@@ -4,6 +4,12 @@
 <label><input type="checkbox" id="dry"> Dry run (fill only, never submit or send)</label>
 <label><input type="checkbox" id="filter"> Dim jobs that fail my filters</label>
 <div class="row">
+<label>Result pages to go through <input type="number" id="pages" value="1" min="1" max="10" style="width:60px"></label>
+<button id="collect">1. Open company-site jobs in new tabs</button>
+<button id="copy">2. Copy those tabs into Claude</button>
+<label><input type="checkbox" id="autoSend"> Send each job to Claude automatically</label>
+<button id="clear">Clear the collected list</button>
+<hr>
 <button id="apply">Auto-apply on this LinkedIn job search</button>
 <button id="fill">Fill the form on this page</button>
 <button id="save">Save this job to tracker</button>

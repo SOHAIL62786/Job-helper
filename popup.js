@@ -33,7 +33,17 @@ $('save').onclick = async () => {
   await chrome.runtime.sendMessage({ type: 'track', job: { title: t.title, company: '', url: t.url, status: 'Saved' } });
   show('Saved.');
 };
+$('collect').onclick = async () => {
+  try {
+    await chrome.tabs.sendMessage((await tab()).id, { type: 'jc:collect', pages: Math.max(1, Math.min(10, +$('pages').value || 1)) });
+    show('Running. Keep the LinkedIn tab open and visible.');
+  } catch { show('Open a LinkedIn job search page, reload it, then try again.'); }
+};
+$('copy').onclick = () => chrome.runtime.sendMessage({ type: 'jc:copy', autoSend: $('autoSend').checked });
+$('clear').onclick = () => chrome.runtime.sendMessage({ type: 'jc:clear' });
+
 $('stop').onclick = async () => {
+  await chrome.runtime.sendMessage({ type: 'jc:stop' });
   await chrome.runtime.sendMessage({ type: 'stopOutreach' });
   try { await chrome.tabs.sendMessage((await tab()).id, { type: 'stop' }); } catch {}
 };

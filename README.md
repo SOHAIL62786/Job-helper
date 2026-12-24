@@ -12,6 +12,12 @@
 - **Outreach:** paste profile links in settings. Messages work only for people you can already message.
 - A job with a required question you haven't answered is skipped and listed in the popup. Add the answer and run again.
 
+## Collect jobs into Claude
+1. Open a LinkedIn job search, reload it once, click **1. Open company-site jobs**. Easy Apply jobs are left alone.
+2. Keep a logged-in claude.ai tab open and click **2. Copy those tabs into Claude**. By default the text is pasted and you press Send. Start from a new chat.
+
+The extension needs access to all sites to read the company career pages. Page text is untrusted, so check it before sending, especially if your Claude chat has connectors such as Gmail or Drive.
+
 ## Risk
 LinkedIn's User Agreement forbids automated activity. Your account can be restricted or banned, even with daily limits. The extension does not try to hide from detection, and stops when it sees a security check or limit warning.
 
